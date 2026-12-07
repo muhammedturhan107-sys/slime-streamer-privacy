@@ -1,0 +1,33 @@
+name: Build NOVA Safe Timer
+on:
+  push:
+    branches: [novatouch-safe-timer]
+    paths: ['novatouch-safe-timer/**', '.github/workflows/build-nova-safe-timer.yml']
+  pull_request:
+    paths: ['novatouch-safe-timer/**', '.github/workflows/build-nova-safe-timer.yml']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: novatouch-safe-timer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build debug APK
+        run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nova-safe-timer-debug-apk
+          path: novatouch-safe-timer/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
