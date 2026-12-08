@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110d">
+  <meta name="description" content="SLIME MC özel SFTP yönetim paneli">
+  <title>SLIME MC · SFTP Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="SLIME MC ana sayfa">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span><strong>SLIME<span>MC</span></strong><small>PRIVATE CONTROL</small></span>
+      </a>
+      <div class="top-status"><i></i><span>SECURE PANEL</span></div>
+    </header>
+
+    <section id="loginView" class="login-layout">
+      <div class="intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> OWNER ACCESS ONLY</div>
+        <h1>Sunucunun<br><em>özel</em> kontrol alanı.</h1>
+        <p>SLIME MC SFTP bilgilerine erişmek için yönetici oturumu aç.</p>
+        <div class="server-chip"><span class="pulse"></span><span><small>MINECRAFT SERVER</small><b>slimemc.mangoohost.live</b></span><span class="version">PAPER 1.21.11</span></div>
+      </div>
+      <form id="loginForm" class="panel login-card">
+        <div class="card-kicker">AUTHENTICATION <span>01 / 01</span></div>
+        <div class="lock-icon">⌑</div>
+        <h2>Yönetici girişi</h2>
+        <p class="muted">Bu alan yalnızca yetkili hesap içindir.</p>
+        <label for="username">KULLANICI ADI</label>
+        <input id="username" name="username" autocomplete="username" value="mami" required>
+        <label for="password">YÖNETİCİ PAROLASI</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Render'da belirlediğin parola" required>
+        <button class="primary" type="submit">GÜVENLİ GİRİŞ <span>↗</span></button>
+        <p id="loginError" class="error" role="alert"></p>
+        <div class="card-foot"><span>SESSION ENCRYPTED</span><span>SLIME MC</span></div>
+      </form>
+    </section>
+
+    <section id="dashboardView" class="dashboard hidden">
+      <div class="dash-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> OWNER DASHBOARD</div><h1>Hoş geldin, <em>mami.</em></h1><p>Özel tetikleyici mesajı bekleniyor.</p></div>
+        <button id="logoutButton" class="ghost" type="button">OTURUMU KAPAT ↗</button>
+      </div>
+      <div class="metrics">
+        <article class="panel metric"><span class="metric-label">MINECRAFT SUNUCUSU</span><strong class="metric-value">Paper 1.21.11</strong><small>slimemc.mangoohost.live</small></article>
+        <article class="panel metric"><span class="metric-label">YETKİLİ OYUNCU</span><strong class="metric-value">mami</strong><small>Beklenen hesap</small></article>
+        <article class="panel metric"><span class="metric-label">TETİKLEYİCİ</span><strong class="metric-value phrase">sftp bilgilerii</strong><small>Komut değil, normal sohbet cümlesi</small></article>
+      </div>
+      <article id="waitingCard" class="panel waiting-card">
+        <div class="waiting-orbit"><div class="orbit-core">⌁</div></div>
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> EVENT LISTENER</div><h2>Minecraft mesajı bekleniyor</h2><p>Sunucuda <b>mami</b> hesabı <code>sftp bilgilerii</code> yazdığında, bağlı sohbet köprüsü bu panele güvenli bir olay gönderecek.</p><div class="wait-state"><i></i> TETİKLEME KÖPRÜSÜ BEKLENİYOR</div></div>
+      </article>
+      <article id="sftpCard" class="panel sftp-card hidden">
+        <div class="sftp-head"><div><div class="eyebrow"><span class="eyebrow-line"></span> PRIVATE CREDENTIALS</div><h2>SFTP bağlantı bilgileri</h2><p>Özel tetikleyici alındı. Bu bilgiler yalnızca açık yönetici oturumunda gösterilir.</p></div><span class="revealed">UNLOCKED</span></div>
+        <div id="sftpContent" class="credential-grid"></div>
+        <p id="sftpMissing" class="notice hidden">SFTP alanları Render Environment Variables bölümünde henüz tamamlanmamış.</p>
+        <div class="trigger-meta">SON TETİKLENME <b id="triggerTime">—</b></div>
+      </article>
+      <footer class="dashboard-footer"><span>SLIME MC / PRIVATE PANEL</span><span>GİZLİ BİLGİLERİ PAYLAŞMA</span></footer>
+    </section>
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+</body>
+</html>

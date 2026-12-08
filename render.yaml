@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: slime-mc-sftp-panel
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_USERNAME
+        value: mami
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: TRIGGER_TOKEN
+        generateValue: true
+      - key: TRIGGER_PHRASE
+        value: sftp bilgilerii
+      - key: MC_PLAYER
+        value: mami
+      - key: MC_SERVER_ADDRESS
+        value: slimemc.mangoohost.live
+      - key: SFTP_HOST
+        sync: false
+      - key: SFTP_PORT
+        value: "22"
+      - key: SFTP_USERNAME
+        sync: false
+      - key: SFTP_PASSWORD
+        sync: false
+      - key: SFTP_REMOTE_PATH
+        value: /
